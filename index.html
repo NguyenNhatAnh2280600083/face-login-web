@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Đăng nhập Khuôn mặt</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round"></div>
+        </label>
+        <span id="theme-label">Chế độ tối</span>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <div id="loading-overlay">
+        <div class="loader"></div>
+        <p id="loading-text">Đang khởi tạo hệ thống...</p>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Hệ Thống Nhận Diện Khuôn Mặt</h1>
+        </header>
+
+        <main id="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="overlay"></canvas>
+                </div>
+                <div id="scan-label" class="scan-label">Chưa bật camera</div>
+            </div>
+
+            <div class="auth-form">
+                <div class="input-group">
+                    <label for="username">Tên người dùng:</label>
+                    <input type="text" id="username" placeholder="Nhập username của bạn...">
+                </div>
+
+                <div class="progress-container hidden" id="enroll-progress">
+                    <p>Tiến trình đăng ký: <span id="enroll-count">0</span>/3</p>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="button-grid">
+                    <button id="btn-toggle-cam" class="btn secondary">Bật Camera</button>
+                    <button id="btn-enroll" class="btn primary">Đăng ký khuôn mặt</button>
+                    <button id="btn-login" class="btn success">Đăng nhập khuôn mặt</button>
+                    <button id="btn-manage-users" class="btn outline">Quản lý người dùng</button>
+                </div>
+
+                <div id="status-message" class="status-box"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Quản lý User -->
+    <div id="user-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Người dùng đã đăng ký</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="db-actions">
+                    <button id="btn-export-db" class="btn-small info">Xuất dữ liệu (.json)</button>
+                    <button id="btn-import-db" class="btn-small secondary">Nhập dữ liệu</button>
+                    <input type="file" id="import-input" hidden accept=".json">
+                </div>
+                <ul id="user-list"></ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

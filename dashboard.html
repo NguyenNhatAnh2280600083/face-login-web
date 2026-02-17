@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Face Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        h1 { color: var(--success-color); margin-bottom: 10px; }
+        p { color: var(--text-color); font-size: 1.1rem; margin-bottom: 30px; opacity: 0.8; }
+        .user-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .logout-btn {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+        .logout-btn:active { transform: scale(0.98); }
+        .logout-btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round"></div>
+        </label>
+        <span id="theme-label">Chế độ tối</span>
+    </div>
+
+    <div class="dashboard-container">
+        <div class="card">
+            <h1>Đăng nhập thành công!</h1>
+            <div class="user-badge" id="user-display">Đang tải...</div>
+            <p>Chào mừng bạn - Đã đăng nhập bằng khuôn mặt</p>
+            <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.querySelector('#checkbox');
+        const themeLabel = document.querySelector('#theme-label');
+
+        function initTheme() {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') {
+                themeToggle.checked = true;
+                themeLabel.innerText = "Chế độ sáng";
+            }
+        }
+
+        themeToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeLabel.innerText = "Chế độ sáng";
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeLabel.innerText = "Chế độ tối";
+            }
+        });
+
+        const user = localStorage.getItem('logged_in_user');
+        if (!user) {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('user-display').innerText = `Xin chào ${user}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('logged_in_user');
+            window.location.href = 'index.html';
+        }
+
+        initTheme();
+    </script>
+</body>
+</html>
